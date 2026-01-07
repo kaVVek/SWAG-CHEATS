@@ -1,0 +1,3115 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flame Client</title>
+    <link rel="icon" type="image/webp" sizes="32x32" href="public/logo-96.webp">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --panel: #0d0d0d;
+            --red: #ff3b3b;
+            --red-soft: rgba(255, 59, 59, 0.15);
+            --text: #ffffff;
+            --muted: #9a9a9a;
+            --border: #1a1a1a;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --purple: #a855f7;
+            --blue: #3b82f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, sans-serif;
+            background:
+                radial-gradient(circle at 15% 0%, rgba(255, 60, 60, 0.18), transparent 55%),
+                radial-gradient(circle at 82% 12%, rgba(200, 40, 40, 0.16), transparent 60%),
+                radial-gradient(circle at 8% 82%, rgba(190, 40, 40, 0.12), transparent 60%),
+                radial-gradient(circle at 100% 85%, rgba(120, 20, 20, 0.2), transparent 55%),
+                #050505;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        .header-container-wrapper {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 100px 32px 20px 32px;
+        }
+
+        nav {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 14px 32px;
+            animation: slideInLeft 0.6s ease-out;
+            gap: 16px;
+            position: relative;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex: 1;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-weight: 800;
+            color: var(--text);
+            font-size: 18px;
+            gap: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            padding: 8px 12px;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            color: var(--text);
+        }
+
+        nav a.active {
+            color: var(--text);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .btn {
+            background: var(--red);
+            color: #000;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 59, 59, 0.3);
+        }
+
+        .btn.secondary {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn.secondary:hover {
+            background: var(--panel);
+            border-color: #333;
+        }
+
+        .lang-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            padding: 0;
+            transition: all 0.3s;
+        }
+
+        .lang-toggle img {
+            width: 26px;
+            height: 26px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .lang-toggle:hover {
+            border-color: var(--red);
+            transform: scale(1.05);
+        }
+
+        /* User Login Button */
+        .user-login-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .user-login-btn:hover {
+            border-color: var(--red);
+            color: var(--red);
+            background: rgba(255, 59, 59, 0.1);
+            transform: scale(1.05);
+        }
+
+        .user-login-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* User Profile in Navbar */
+        .nav-user-profile {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-user-profile:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 59, 59, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .nav-user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border);
+        }
+
+        .nav-user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-user-name {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        .nav-user-role {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .nav-user-role.admin {
+            color: var(--red);
+        }
+
+        /* Logged In Banner */
+        .logged-in-banner {
+            display: none;
+            background: rgba(13, 13, 13, 0.8);
+            border: 1px solid rgba(255, 59, 59, 0.2);
+            border-radius: 16px;
+            padding: 20px 30px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .logged-in-banner.active {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logged-in-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logged-in-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--red);
+            object-fit: cover;
+        }
+
+        .logged-in-text h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logged-in-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(74, 222, 128, 0.15);
+            color: var(--success);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .logged-in-status svg {
+            width: 10px;
+            height: 10px;
+        }
+
+        .logged-in-text p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .logged-in-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Profile Menu Dropdown */
+        .profile-dropdown {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            width: 280px;
+            background: rgba(13, 13, 13, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            overflow: hidden;
+            display: none;
+            animation: slideInRight 0.2s ease-out;
+            z-index: 1000;
+        }
+
+        .profile-dropdown.active {
+            display: block;
+        }
+
+        .profile-dropdown-header {
+            padding: 18px;
+            background: linear-gradient(135deg, rgba(255, 59, 59, 0.12), rgba(0, 0, 0, 0.7));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .profile-dropdown-header img {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.5px solid var(--red);
+        }
+
+        .profile-dropdown-header-info h4 {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+
+        .profile-dropdown-header-info span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .profile-dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            color: var(--muted);
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            background: none;
+            width: 100%;
+            font-family: Inter, sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .profile-dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+        }
+
+        .profile-dropdown-item svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .profile-dropdown-item.admin-only {
+            display: none;
+        }
+
+        .profile-dropdown-item.admin-only.visible {
+            display: flex;
+        }
+
+        .profile-dropdown-item.danger {
+            color: #ef4444;
+        }
+
+        .profile-dropdown-item.danger:hover {
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .profile-dropdown-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.05);
+            margin: 4px 8px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(13, 13, 13, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 16px 20px;
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 320px;
+            max-width: 420px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .notification.removing {
+            animation: slideOutRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .notification-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .notification.success .notification-icon {
+            background: linear-gradient(135deg, rgba(74, 222, 128, 0.2), rgba(74, 222, 128, 0.05));
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            color: var(--success);
+        }
+
+        .notification.error .notification-icon {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.05));
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        .notification.info .notification-icon {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.05));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: var(--blue);
+        }
+
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notification-title {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .notification-message {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .notification-close {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .notification-close:hover {
+            background: rgba(255, 59, 59, 0.1);
+            color: var(--red);
+        }
+
+        .notification-close svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 80px;
+            animation: fadeInUp 0.8s ease-out;
+            text-align: left;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--red-soft);
+            color: var(--red);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            animation: pulse 2s infinite;
+        }
+
+        .badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 800;
+            margin-bottom: 12px;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .hero-title-static {
+            color: var(--text);
+        }
+
+        .hero-title-flame {
+            color: var(--red);
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 520px;
+            margin: 0 0 26px 0;
+            font-size: 18px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-start;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .feature {
+            position: relative;
+            background: var(--panel);
+            padding: 26px 22px 22px 22px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            animation: fadeInUp 0.8s ease-out;
+            overflow: hidden;
+        }
+
+        .feature::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--red);
+            box-shadow: 0 0 8px rgba(255, 59, 59, 0.8), 0 0 16px rgba(255, 59, 59, 0.6);
+        }
+
+        .feature:hover {
+            transform: translateY(-4px);
+            border-color: var(--red-soft);
+            box-shadow: 0 20px 40px rgba(255, 59, 59, 0.1);
+        }
+
+        .feature h3 {
+            margin-bottom: 8px;
+            font-size: 18px;
+            padding-left: 20px;
+        }
+
+        .feature p {
+            color: var(--muted);
+            font-size: 15px;
+            padding-left: 20px;
+        }
+
+        /* Screenshots Section */
+        .section-title {
+            text-align: center;
+            font-size: clamp(32px, 4vw, 40px);
+            font-weight: 700;
+            margin-bottom: 48px;
+            position: relative;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--red);
+            border-radius: 2px;
+        }
+
+        .screenshots-section {
+            margin-bottom: 100px;
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: var(--panel);
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+            height: 100%;
+            width: 100%;
+            will-change: transform;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            max-width: 100%;
+            max-height: 450px;
+            object-fit: contain;
+            border-radius: 8px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(13, 13, 13, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+            z-index: 10;
+        }
+
+        .carousel-nav:hover {
+            background: var(--red);
+            color: #000;
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .carousel-nav svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            fill: none;
+        }
+
+        .carousel-prev {
+            left: 20px;
+        }
+
+        .carousel-next {
+            right: 20px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: var(--red);
+            transform: scale(1.3);
+        }
+
+        /* FAQ */
+        .faq {
+            margin-bottom: 100px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .faq-item {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            overflow: hidden;
+            animation: fadeInUp 0.5s ease-out;
+            transition: all 0.25s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(255, 59, 59, 0.3);
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            background: none;
+            border: none;
+            color: var(--text);
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+            gap: 10px;
+            font-family: Inter, sans-serif;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .faq-question::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: var(--red-soft);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .faq-question::after svg {
+            width: 12px;
+            height: 12px;
+            stroke: var(--red);
+            stroke-width: 3;
+            fill: none;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question::after svg {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.25s ease-out, padding 0.25s;
+            padding: 0 16px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 250px;
+            padding: 0 16px 12px;
+        }
+
+        /* Profile Modal */
+        .profile-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-modal.active {
+            display: flex;
+        }
+
+        .profile-modal-content {
+            background: rgba(13, 13, 13, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: fadeInUp 0.3s ease-out;
+            position: relative;
+        }
+
+        .profile-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        .profile-modal-close:hover {
+            background: var(--red);
+            transform: scale(1.1);
+        }
+
+        .profile-modal-close svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .profile-header {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .profile-banner {
+            height: 120px;
+            background: linear-gradient(135deg, var(--red) 0%, #8b0000 100%);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .profile-modal-avatar {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid var(--panel);
+            object-fit: cover;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .profile-body {
+            padding: 20px 30px 40px;
+            text-align: center;
+        }
+
+        .profile-body h2 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .profile-discrim {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--red), #cc3333);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .admin-badge svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 16px 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-value {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+            word-break: break-all;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-section {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .profile-section h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .status-online {
+            color: var(--success);
+        }
+
+        /* Settings Modal */
+        .settings-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .settings-modal.active {
+            display: flex;
+        }
+
+        .settings-modal-content {
+            background: rgba(13, 13, 13, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 450px;
+            width: 90%;
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .settings-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .settings-modal-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .settings-modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .settings-modal-close:hover {
+            background: rgba(255, 59, 59, 0.15);
+            color: var(--red);
+        }
+
+        .settings-modal-close svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info {
+            flex: 1;
+        }
+
+        .setting-label {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .setting-desc {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 26px;
+            transition: all 0.3s ease;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        input:checked+.slider {
+            background: var(--red);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(24px);
+        }
+
+        .settings-save-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff3b3b, #ff6b6b);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 15px;
+            font-family: Inter, sans-serif;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .settings-save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(255, 59, 59, 0.4);
+        }
+
+        /* Admin Panel */
+        .admin-panel-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-panel {
+            width: 95%;
+            max-width: 1400px;
+            height: 90vh;
+            max-height: 900px;
+            background: rgba(8, 8, 8, 0.98);
+            border: 1px solid rgba(255, 59, 59, 0.25);
+            border-radius: 24px;
+            overflow: hidden;
+            pointer-events: all;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .admin-panel.active {
+            display: flex;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, rgba(255, 59, 59, 0.15), rgba(0, 0, 0, 0.95));
+            padding: 20px 30px;
+            border-bottom: 1px solid rgba(255, 59, 59, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .admin-header h2 {
+            font-size: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-header h2 svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .admin-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .admin-close:hover {
+            color: var(--red);
+            background: rgba(255, 59, 59, 0.1);
+        }
+
+        .admin-close svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .admin-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .admin-sidebar {
+            width: 260px;
+            background: rgba(0, 0, 0, 0.6);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+
+        .admin-menu-item {
+            padding: 14px 24px;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 3px solid transparent;
+        }
+
+        .admin-menu-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text);
+        }
+
+        .admin-menu-item.active {
+            background: rgba(255, 59, 59, 0.1);
+            color: var(--red);
+            border-left-color: var(--red);
+        }
+
+        .admin-menu-item svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .admin-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        .admin-section {
+            display: none;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .admin-section h3 {
+            font-size: 24px;
+            margin-bottom: 24px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-section h3 svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--muted);
+        }
+
+        .admin-input,
+        .admin-textarea,
+        .admin-select {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 15px;
+            font-family: Inter, sans-serif;
+            transition: all 0.2s;
+        }
+
+        .admin-input:focus,
+        .admin-textarea:focus,
+        .admin-select:focus {
+            outline: none;
+            border-color: var(--red);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 12px rgba(255, 59, 59, 0.2);
+        }
+
+        .admin-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .admin-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            padding-right: 45px;
+        }
+
+        .admin-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff3b3b, #ff6b6b);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 15px;
+            font-family: Inter, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(255, 59, 59, 0.4);
+        }
+
+        .admin-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .admin-locked {
+            display: none !important;
+        }
+
+        .admin-user-preview {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .admin-user-preview-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--red);
+        }
+
+        .admin-user-preview-info h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .admin-user-preview-info p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 0, rgba(255, 59, 59, 0.08), rgba(0, 0, 0, 0.92));
+            z-index: 999;
+            display: none;
+            backdrop-filter: blur(6px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            margin: 80px 0 20px;
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+            padding-top: 40px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .footer-actions {
+            margin-bottom: 30px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .admin-content {
+                flex-direction: column;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                padding: 10px 0;
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .admin-menu-item {
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                white-space: nowrap;
+            }
+
+            .admin-menu-item.active {
+                border-left: none;
+                border-bottom-color: var(--red);
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 12px;
+                padding: 12px 20px;
+            }
+
+            .nav-actions {
+                flex-wrap: wrap;
+            }
+
+            .profile-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .logged-in-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logged-in-info {
+                flex-direction: column;
+            }
+
+            .logged-in-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container-wrapper {
+                top: 10px;
+            }
+
+            .header-container {
+                padding-top: 10px;
+            }
+
+            .container {
+                padding-top: 80px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-user-profile {
+                padding: 6px 10px;
+            }
+
+            .nav-user-name {
+                font-size: 11px;
+                max-width: 80px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .nav-user-info {
+                display: flex;
+            }
+
+            .nav-user-role {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .carousel-container {
+                height: 350px;
+            }
+
+            .admin-body {
+                padding: 20px;
+            }
+
+            .notification {
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+                max-width: none;
+                min-width: auto;
+            }
+
+            .info-row {
+                flex-direction: column;
+                gap: 4px;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="header-container-wrapper">
+        <div class="header-container">
+            <nav>
+                <div class="nav-left">
+                    <a href="/" class="nav-logo">
+                        <img src="public/logo-96.webp" class="nav-logo-img" width="40" height="40" alt="Flame Client Logo">
+                        <span>Flame</span>
+                    </a>
+                    <div class="nav-links">
+                        <a class="active" href="/" data-i18n="nav.home">Home</a>
+                        <a href="/#features" data-i18n="nav.features">Funkcje</a>
+                        <a href="/news" data-i18n="nav.news">News</a>
+                        <a href="/staff" data-i18n="nav.team">Zespół</a>
+                        <a href="/#faq" data-i18n="nav.faq">FAQ</a>
+                    </div>
+                </div>
+                <div class="nav-actions">
+                    <a class="btn secondary" href="/#download" data-i18n="nav.download">Pobierz</a>
+                    <button class="lang-toggle" id="langToggle" title="Change language">
+                        <img id="langFlag" src="https://flagcdn.com/w40/pl.png" alt="PL">
+                    </button>
+
+                    <!-- User login button (not logged in) -->
+                    <div class="user-login-btn" id="userLoginBtn" onclick="loginWithDiscord()"
+                        title="Zaloguj się przez Discord">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                    </div>
+
+                    <!-- User profile in navbar (logged in) -->
+                    <div class="nav-user-profile" id="navUserProfile" onclick="toggleProfileDropdown()">
+                        <img id="navUserAvatar" class="nav-user-avatar" src="" alt="">
+                        <div class="nav-user-info">
+                            <span id="navUserName" class="nav-user-name">User</span>
+                            <span id="navUserRole" class="nav-user-role">Użytkownik</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Profile Dropdown Menu -->
+    <div class="profile-dropdown" id="profileDropdown">
+        <div class="profile-dropdown-header">
+            <img id="dropdownAvatar" src="" alt="avatar">
+            <div class="profile-dropdown-header-info">
+                <h4 id="dropdownName">User</h4>
+                <span id="dropdownDiscrim">@user#0000</span>
+            </div>
+        </div>
+        <div class="profile-dropdown-item" onclick="window.location.href='/profile.html'">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span data-i18n="menu.profile">Mój Profil</span>
+        </div>
+        <div class="profile-dropdown-item" onclick="window.location.href='/applications'">
+            <svg viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+                <polyline points="10 9 9 9 8 9" />
+            </svg>
+            <span data-i18n="menu.applications">Moje Wnioski</span>
+        </div>
+        <div class="profile-dropdown-item" onclick="openSettingsModal()">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                    d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m5.08 5.08l4.24 4.24M1 12h6m6 0h6M4.22 19.78l4.24-4.24m5.08-5.08l4.24-4.24" />
+            </svg>
+            <span data-i18n="menu.settings">Ustawienia</span>
+        </div>
+        <div class="profile-dropdown-item admin-only" id="dropdownAdminLink" onclick="openAdminPanel()">
+            <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="19" cy="12" r="1" />
+                <circle cx="5" cy="12" r="1" />
+            </svg>
+            <span data-i18n="menu.admin">Panel Admina</span>
+        </div>
+        <div class="profile-dropdown-divider"></div>
+        <div class="profile-dropdown-item" onclick="window.location.href='/news'">
+            <svg viewBox="0 0 24 24">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12 13 2,6" />
+            </svg>
+            <span data-i18n="menu.news">News</span>
+        </div>
+        <div class="profile-dropdown-item" onclick="window.location.href='/staff'">
+            <svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span data-i18n="menu.team">Zespół</span>
+        </div>
+        <div class="profile-dropdown-divider"></div>
+        <div class="profile-dropdown-item danger" onclick="logout()">
+            <svg viewBox="0 0 24 24">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span data-i18n="menu.logout">Wyloguj się</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Logged In Banner -->
+        <div class="logged-in-banner" id="loggedInBanner">
+            <div class="logged-in-info">
+                <img id="loggedInAvatar" class="logged-in-avatar" src="" alt="avatar">
+                <div class="logged-in-text">
+                    <h3>
+                        <span id="loggedInUsername">User</span>
+                        <span class="logged-in-status">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" fill="currentColor"/>
+                            </svg>
+                            ZALOGOWANY
+                        </span>
+                    </h3>
+                    <p id="loggedInWelcome">Witaj ponownie! Cieszymy się, że tu jesteś.</p>
+                </div>
+            </div>
+            <div class="logged-in-actions">
+                <button class="btn" onclick="window.location.href='/profile.html'">
+                    <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    Mój Profil
+                </button>
+                <button class="btn secondary" onclick="window.location.href='/profile.html#settings'">Ustawienia</button>
+            </div>
+        </div>
+
+        <section class="hero" id="home">
+            <div class="hero-left">
+                <div class="badge">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                    </svg>
+                    Aktywna społeczność
+                </div>
+                <h1>
+                    <span class="hero-title-static" data-i18n="hero.greeting">Cześć, to my</span>
+                    <span class="hero-title-flame">Flame</span><span data-i18n="hero.exclamation">!</span>
+                </h1>
+                <p data-i18n="hero.description">
+                    Flame Client to więcej niż launcher - to społeczność gotowa Ci pomóc. Szybka instalacja,
+                    automatyczne aktualizacje i pełne wsparcie techniczne. Wszystko, czego potrzebujesz do
+                    komfortowej gry, w jednym miejscu - całkowicie za darmo!
+                </p>
+                <div class="actions">
+                    <a class="btn" href="/#download" data-i18n="hero.downloadBtn">[Pobierz Client] Wkrótce...</a>
+                    <a class="btn secondary" href="http://dc.flameclient.pl" target="_blank"
+                        data-i18n="hero.discordBtn">Dołącz na Discorda</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-features" id="features">
+                    <div class="feature">
+                        <h3 data-i18n="features.free">Pełna darmowość</h3>
+                        <p data-i18n="features.freeDesc">Żadnych ukrytych kosztów, subskrypcji czy limitów. Pobieraj i
+                            graj bez żadnych opłat.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 data-i18n="features.fast">Szybko i sprawnie</h3>
+                        <p data-i18n="features.fastDesc">Nasz launcher zoptymalizowano pod kątem szybkości. Gry
+                            uruchamiają się w mgnieniu oka.</p>
+                    </div>
+                    <div class="feature">
+                        <h3 data-i18n="features.updates">Zawsze aktualny</h3>
+                        <p data-i18n="features.updatesDesc">Automatycznie aktualizuj gry i sam launcher, aby cieszyć się
+                            najnowszymi funkcjami i poprawkami.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="screenshots-section">
+            <h2 class="section-title" data-i18n="gallery.title">Galeria</h2>
+            <div class="carousel-container" id="screenshotCarousel">
+                <button class="carousel-nav carousel-prev" onclick="moveCarousel(-1)">
+                    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div class="carousel-track" id="carouselTrack"></div>
+                <button class="carousel-nav carousel-next" onclick="moveCarousel(1)">
+                    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </section>
+
+        <section class="faq" id="faq">
+            <h2 class="section-title" data-i18n="faq.title">Najczęstsze pytania</h2>
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span data-i18n="faq.q1">Czy Flame Client jest naprawdę darmowy?</span>
+                </button>
+                <div class="faq-answer">
+                    <p data-i18n="faq.a1">Tak, w 100%. Nie ma żadnych ukrytych opłat, subskrypcji ani mikropłatności.
+                        Pobieraj, instalujesz i korzystaj za darmo.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span data-i18n="faq.q2">Czy launcher jest bezpieczny?</span>
+                </button>
+                <div class="faq-answer">
+                    <p data-i18n="faq.a2">Bezpieczeństwo naszych użytkowników jest naszym priorytetem. Launcher jest
+                        regularnie skanowany, a jego kod jest przejrzysty. Pobieraj zawsze z naszej oficjalnej strony!
+                    </p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    <span data-i18n="faq.q3">Na jakich systemach działa Flame Client?</span>
+                </button>
+                <div class="faq-answer">
+                    <p data-i18n="faq.a3">Obecnie wspieramy systemy Windows 10 i 11. Planujemy w przyszłości wydać
+                        wersje na macOS i Linux.</p>
+                </div>
+            </div>
+            <div id="faqDynamic"></div>
+        </section>
+
+        <footer>
+            <div class="footer-actions" id="download">
+                <h2 style="margin-bottom: 24px;" data-i18n="footer.ready">Gotowy na start?</h2>
+                <a class="btn" style="animation: pulse 2s infinite;" href="#" data-i18n="footer.download">Pobierz Flame
+                    Client</a>
+            </div>
+            <p data-i18n="footer.copyright">© 2026 Flame Client. Projekt niezwiązany z Mojang AB. Wszystkie prawa
+                zastrzeżone.</p>
+        </footer>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="profile-modal" id="profileModal">
+        <div class="profile-modal-content">
+            <button class="profile-modal-close" onclick="closeProfileModal()">
+                <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <div class="profile-header">
+                <div class="profile-banner"></div>
+                <img id="profileModalAvatar" class="profile-modal-avatar" src="" alt="avatar">
+            </div>
+
+            <div class="profile-body">
+                <h2 id="profileModalUsername">User</h2>
+                <p id="profileModalDiscrim" class="profile-discrim">@user#0000</p>
+
+                <div id="profileModalAdminBadge" class="admin-badge" style="display: none;">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z" />
+                    </svg>
+                    Administrator
+                </div>
+
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="statAccountId">---</div>
+                        <div class="stat-label">Discord ID</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statJoinDate">---</div>
+                        <div class="stat-label">Data dołączenia</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statAccountAge">---</div>
+                        <div class="stat-label">Wiek konta</div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3>Informacje</h3>
+                    <div class="info-row">
+                        <span class="info-label">Nazwa wyświetlana:</span>
+                        <span class="info-value" id="infoGlobalName">---</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Discord Tag:</span>
+                        <span class="info-value" id="infoDiscordTag">---</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Status:</span>
+                        <span class="info-value status-online">Online</span>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <button class="btn" onclick="window.location.href='/profile.html'">Pełny Profil</button>
+                    <button class="btn secondary" onclick="openSettingsModal()">Ustawienia</button>
+                    <button class="btn secondary" id="profileAdminPanelBtn" style="display: none;" onclick="openAdminPanel()">Panel Admina</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="settings-modal" id="settingsModal">
+        <div class="settings-modal-content">
+            <div class="settings-modal-header">
+                <h3 data-i18n="settings.title">Ustawienia</h3>
+                <button class="settings-modal-close" onclick="closeSettingsModal()">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label" data-i18n="settings.notifications">Powiadomienia</div>
+                    <div class="setting-desc" data-i18n="settings.notificationsDesc">Otrzymuj powiadomienia o
+                        aktualizacjach</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="settingNotifications" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label">Dźwięki powiadomień</div>
+                    <div class="setting-desc">Odtwarzaj dźwięk przy nowych powiadomieniach</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="settingSound">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label" data-i18n="settings.privacy">Prywatność profilu</div>
+                    <div class="setting-desc" data-i18n="settings.privacyDesc">Pokaż profil innym użytkownikom</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="settingPrivacy" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <div class="setting-label" data-i18n="settings.animations">Animacje</div>
+                    <div class="setting-desc" data-i18n="settings.animationsDesc">Włącz efekty animacji na stronie</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="settingAnimations" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <button class="settings-save-btn" onclick="saveUserSettings()" data-i18n="settings.save">
+                <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Zapisz Zmiany
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel-wrapper" id="adminPanelWrapper">
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <h2>
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="1" />
+                        <circle cx="19" cy="12" r="1" />
+                        <circle cx="5" cy="12" r="1" />
+                    </svg>
+                    Flame Admin Panel
+                </h2>
+                <button class="admin-close" onclick="closeAdminPanel()">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="admin-content">
+                <div class="admin-sidebar">
+                    <div class="admin-menu-item active" onclick="switchAdminTab('screenshots')">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <circle cx="8.5" cy="8.5" r="1.5" />
+                            <polyline points="21 15 16 10 5 21" />
+                        </svg>
+                        <span>Screenshots</span>
+                    </div>
+                    <div class="admin-menu-item" onclick="switchAdminTab('announcements')">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        </svg>
+                        <span>Ogłoszenia</span>
+                    </div>
+                    <div class="admin-menu-item" onclick="switchAdminTab('changelog')">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M9 11l3 3L22 4" />
+                            <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Changelog</span>
+                    </div>
+                    <div class="admin-menu-item" onclick="switchAdminTab('faq')">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 16v-4M12 8h.01" />
+                        </svg>
+                        <span>FAQ</span>
+                    </div>
+                </div>
+                <div class="admin-body">
+                    <div id="adminLoginSection" class="admin-section active">
+                        <h3>
+                            <svg viewBox="0 0 24 24">
+                                <path d="M15 3H9a6 6 0 0 0-6 6v12a6 6 0 0 0 6 6h6a6 6 0 0 0 6-6V9a6 6 0 0 0-6-6z" />
+                            </svg>
+                            <span data-i18n="admin.login">Zaloguj się</span>
+                        </h3>
+                        <button class="admin-btn discord-btn" onclick="loginWithDiscord()" style="justify-content: center;">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20.317 4.3671a19.8062 19.8062 0 0 0-4.885-1.515.0740.0740 0 0 0-.0784.0369c-.211.375-.444.864-.607 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037 19.7512 19.7512 0 0 0-4.885 1.515.0699.0699 0 0 0-.032.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 0 0 .0312.0561 19.9273 19.9273 0 0 0 5.861 2.9139.0842.0842 0 0 0 .092-.0329 14.175 14.175 0 0 0 1.224-1.993.0823.0823 0 0 0-.045-.1144 12.74 12.74 0 0 1-1.823-.892.0823.0823 0 0 1-.009-.134 9.125 9.125 0 0 0 .372-.292a.08.08 0 0 1 .084-.012 13.236 13.236 0 0 0 10.456 0 .08.08 0 0 1 .086.013 8.9 8.9 0 0 0 .371.292.082.082 0 0 1-.01.134 12.702 12.702 0 0 1-1.823.892.083.083 0 0 0-.046.1135c.266.687.707 1.354 1.225 1.993a.083.083 0 0 0 .092.029 19.852 19.852 0 0 0 5.861-2.914.083.083 0 0 0 .032-.056c.362-4.51-.607-8.934-2.569-12.61a.061.061 0 0 0-.032-.03zM8.02 15.33c-1.183 0-2.157-.965-2.157-2.156 0-1.193.964-2.157 2.157-2.157 1.193 0 2.156.964 2.157 2.157 0 1.19-.964 2.156-2.157 2.156zm7.975 0c-1.183 0-2.157-.965-2.157-2.156 0-1.193.964-2.157 2.157-2.157 1.193 0 2.157.964 2.157 2.157 0 1.19-.964 2.156-2.157 2.156z"/>
+                            </svg>
+                            <span data-i18n="admin.discordLogin">Zaloguj przez Discord</span>
+                        </button>
+                    </div>
+
+                    <div id="adminLoggedSection" class="admin-section" style="display:none;">
+                        <div class="admin-user-preview">
+                            <img id="adminUserAvatar" class="admin-user-preview-avatar" src="" alt="">
+                            <div class="admin-user-preview-info">
+                                <h4 id="adminUserName">Admin</h4>
+                                <p>Zalogowany jako administrator</p>
+                            </div>
+                        </div>
+                        <button class="admin-btn" style="background: transparent; color: var(--text); border: 1px solid var(--border); margin-bottom: 20px; justify-content: center;" onclick="logout()" data-i18n="menu.logout">
+                            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            Wyloguj
+                        </button>
+                    </div>
+
+                    <div id="adminScreenshots" class="admin-section admin-locked">
+                        <h3>
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <circle cx="8.5" cy="8.5" r="1.5" />
+                                <polyline points="21 15 16 10 5 21" />
+                            </svg>
+                            <span data-i18n="admin.addScreenshot">Dodaj Screenshot</span>
+                        </h3>
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="admin.imageUrl">Link do obrazka</label>
+                            <input type="text" class="admin-input" id="screenshotUrl" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="admin.imageTitle">Tytuł</label>
+                            <input type="text" class="admin-input" id="screenshotTitle" placeholder="Nazwa screenshota">
+                        </div>
+                        <button class="admin-btn" onclick="addScreenshot()" data-i18n="admin.addScreenshotBtn">
+                            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Dodaj Screenshot
+                        </button>
+                    </div>
+
+                    <div id="adminAnnouncements" class="admin-section admin-locked">
+                        <h3>
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                            </svg>
+                            <span data-i18n="admin.addAnnouncement">Dodaj Ogłoszenie</span>
+                        </h3>
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="admin.announcementTitle">Tytuł ogłoszenia</label>
+                            <input type="text" class="admin-input" id="announcementTitle" placeholder="Tytuł">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="admin.type">Typ</label>
+                            <select class="admin-select" id="announcementType">
+                                <option value="new">Nowość</option>
+                                <option value="important">Ważne</option>
+                                <option value="update">Aktualizacja</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="admin.content">Treść</label>
+                            <textarea class="admin-textarea" id="announcementContent" placeholder="Treść ogłoszenia"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Link do obrazka (opcjonalnie)</label>
+                            <input type="text" class="admin-input" id="announcementImage" placeholder="https://...">
+                        </div>
+                        <button class="admin-btn" onclick="addAnnouncement()" data-i18n="admin.publishAnnouncement">
+                            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Opublikuj Ogłoszenie
+                        </button>
+                    </div>
+
+                    <div id="adminChangelog" class="admin-section admin-locked">
+                        <h3>
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 11l3 3L22 4" />
+                                <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span data-i18n="admin.addChangelog">Dodaj Changelog</span>
+                        </h3>
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="admin.version">Wersja</label>
+                            <input type="text" class="admin-input" id="changelogVersion" placeholder="v2.1.0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="admin.changes">Zmiany (każda w nowej linii)</label>
+                            <textarea class="admin-textarea" id="changelogContent" placeholder="- Dodano nową funkcję&#10;- Naprawiono błąd"></textarea>
+                        </div>
+                        <button class="admin-btn" onclick="addChangelog()" data-i18n="admin.addChangelogBtn">
+                            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Dodaj Changelog
+                        </button>
+                    </div>
+
+                    <div id="adminFaq" class="admin-section admin-locked">
+                        <h3>
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 16v-4M12 8h.01" />
+                            </svg>
+                            <span data-i18n="admin.addFaq">Dodaj FAQ</span>
+                        </h3>
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="admin.question">Pytanie</label>
+                            <input type="text" class="admin-input" id="faqQuestion" placeholder="Czy to jest darmowe?">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-i18n="admin.answer">Odpowiedź</label>
+                            <textarea class="admin-textarea" id="faqAnswer" placeholder="Tak, w 100% darmowe!"></textarea>
+                        </div>
+                        <button class="admin-btn" onclick="addFaq()" data-i18n="admin.addFaqBtn">
+                            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Dodaj FAQ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" onclick="closeAdminPanel()"></div>
+
+    <script>
+        // Global Variables
+        let isAdmin = false;
+        let currentUser = null;
+        let currentUserId = null;
+        let currentLanguage = localStorage.getItem('language') || 'pl';
+        let currentData = { screenshots: [], announcements: [], changelog: [], team: [], faq: [], settings: {} };
+        let carouselIndex = 0;
+        let userSettings = JSON.parse(localStorage.getItem('flameUserSettings') || '{}');
+
+        // Initialize default settings
+        if (!userSettings.notifications) userSettings.notifications = true;
+        if (!userSettings.privacy) userSettings.privacy = true;
+        if (!userSettings.animations) userSettings.animations = true;
+        if (!userSettings.sound) userSettings.sound = false;
+
+        const ADMIN_IDS = ['1217162622919508029', '447496818591531009', '1059522506429579396'];
+
+        const translations = {
+            pl: {
+                'nav.home': 'Home', 'nav.features': 'Funkcje', 'nav.news': 'News',
+                'nav.team': 'Zespół', 'nav.faq': 'FAQ', 'nav.download': 'Pobierz',
+                'menu.profile': 'Mój Profil', 'menu.applications': 'Moje Wnioski',
+                'menu.settings': 'Ustawienia', 'menu.admin': 'Panel Admina',
+                'menu.news': 'News', 'menu.team': 'Zespół', 'menu.logout': 'Wyloguj się',
+                'hero.badge': 'Aktywna społeczność', 'hero.greeting': 'Cześć, to my',
+                'hero.exclamation': '!', 'hero.description': 'Flame Client to więcej niż launcher - to społeczność gotowa Ci pomóc. Szybka instalacja, automatyczne aktualizacje i pełne wsparcie techniczne.',
+                'hero.downloadBtn': '[Pobierz Client] Wkrótce...', 'hero.discordBtn': 'Dołącz na Discorda',
+                'features.free': 'Pełna darmowość', 'features.freeDesc': 'Żadnych ukrytych kosztów.',
+                'features.fast': 'Szybko i sprawnie', 'features.fastDesc': 'Nasz launcher zoptymalizowano pod kątem szybkości.',
+                'features.updates': 'Zawsze aktualny', 'features.updatesDesc': 'Automatycznie aktualizuj gry.',
+                'gallery.title': 'Galeria', 'faq.title': 'Najczęstsze pytania',
+                'faq.q1': 'Czy Flame Client jest naprawdę darmowy?', 'faq.a1': 'Tak, w 100%.',
+                'faq.q2': 'Czy launcher jest bezpieczny?', 'faq.a2': 'Bezpieczeństwo naszych użytkowników jest naszym priorytetem.',
+                'faq.q3': 'Na jakich systemach działa Flame Client?', 'faq.a3': 'Obecnie wspieramy systemy Windows 10 i 11.',
+                'footer.ready': 'Gotowy na start?', 'footer.download': 'Pobierz Flame Client',
+                'footer.copyright': '© 2026 Flame Client. Projekt niezwiązany z Mojang AB.',
+                'admin.login': 'Zaloguj się', 'admin.discordLogin': 'Zaloguj przez Discord',
+                'admin.addScreenshot': 'Dodaj Screenshot', 'admin.imageUrl': 'Link do obrazka',
+                'admin.imageTitle': 'Tytuł', 'admin.addScreenshotBtn': 'Dodaj Screenshot',
+                'admin.addAnnouncement': 'Dodaj Ogłoszenie', 'admin.announcementTitle': 'Tytuł ogłoszenia',
+                'admin.type': 'Typ', 'admin.content': 'Treść', 'admin.publishAnnouncement': 'Opublikuj Ogłoszenie',
+                'admin.addChangelog': 'Dodaj Changelog', 'admin.version': 'Wersja',
+                'admin.changes': 'Zmiany (każda w nowej linii)', 'admin.addChangelogBtn': 'Dodaj Changelog',
+                'admin.addFaq': 'Dodaj FAQ', 'admin.question': 'Pytanie', 'admin.answer': 'Odpowiedź',
+                'admin.addFaqBtn': 'Dodaj FAQ', 'settings.title': 'Ustawienia',
+                'settings.notifications': 'Powiadomienia', 'settings.notificationsDesc': 'Otrzymuj powiadomienia o aktualizacjach',
+                'settings.privacy': 'Prywatność profilu', 'settings.privacyDesc': 'Pokaż profil innym użytkownikom',
+                'settings.animations': 'Animacje', 'settings.animationsDesc': 'Włącz efekty animacji na stronie',
+                'settings.save': 'Zapisz Zmiany'
+            },
+            en: {
+                'nav.home': 'Home', 'nav.features': 'Features', 'nav.news': 'News',
+                'nav.team': 'Team', 'nav.faq': 'FAQ', 'nav.download': 'Download',
+                'menu.profile': 'My Profile', 'menu.applications': 'My Applications',
+                'menu.settings': 'Settings', 'menu.admin': 'Admin Panel',
+                'menu.news': 'News', 'menu.team': 'Team', 'menu.logout': 'Logout',
+                'hero.badge': 'Active Community', 'hero.greeting': 'Hey, we are',
+                'hero.exclamation': '!', 'hero.description': 'Flame Client is more than just a launcher.',
+                'hero.downloadBtn': '[Download Client] Coming Soon...', 'hero.discordBtn': 'Join Discord',
+                'features.free': 'Completely Free', 'features.freeDesc': 'No hidden costs.',
+                'features.fast': 'Fast and Efficient', 'features.fastDesc': 'Our launcher is optimized for speed.',
+                'features.updates': 'Always Up to Date', 'features.updatesDesc': 'Automatically update games.',
+                'gallery.title': 'Gallery', 'faq.title': 'Frequently Asked Questions',
+                'faq.q1': 'Is Flame Client really free?', 'faq.a1': 'Yes, 100%.',
+                'faq.q2': 'Is the launcher safe?', 'faq.a2': 'Our users\' security is our top priority.',
+                'faq.q3': 'What systems does Flame Client work on?', 'faq.a3': 'Currently we support Windows 10 and 11.',
+                'footer.ready': 'Ready to start?', 'footer.download': 'Download Flame Client',
+                'footer.copyright': '© 2026 Flame Client. Project not affiliated with Mojang AB.',
+                'admin.login': 'Login', 'admin.discordLogin': 'Login with Discord',
+                'admin.addScreenshot': 'Add Screenshot', 'admin.imageUrl': 'Image URL',
+                'admin.imageTitle': 'Title', 'admin.addScreenshotBtn': 'Add Screenshot',
+                'admin.addAnnouncement': 'Add Announcement', 'admin.announcementTitle': 'Announcement Title',
+                'admin.type': 'Type', 'admin.content': 'Content', 'admin.publishAnnouncement': 'Publish Announcement',
+                'admin.addChangelog': 'Add Changelog', 'admin.version': 'Version',
+                'admin.changes': 'Changes (one per line)', 'admin.addChangelogBtn': 'Add Changelog',
+                'admin.addFaq': 'Add FAQ', 'admin.question': 'Question', 'admin.answer': 'Answer',
+                'admin.addFaqBtn': 'Add FAQ', 'settings.title': 'Settings',
+                'settings.notifications': 'Notifications', 'settings.notificationsDesc': 'Receive update notifications',
+                'settings.privacy': 'Profile Privacy', 'settings.privacyDesc': 'Show profile to other users',
+                'settings.animations': 'Animations', 'settings.animationsDesc': 'Enable animation effects on the site',
+                'settings.save': 'Save Changes'
+            }
+        };
+
+        // Utility Functions
+        function t(key) {
+            return translations[currentLanguage][key] || key;
+        }
+
+        function esc(s) {
+            if (s === undefined || s === null) return "";
+            return String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;").replaceAll("'", "&#039;");
+        }
+
+        // Sound for notifications
+        function playNotificationSound() {
+            // Reload settings from localStorage to ensure we have the latest value
+            const settings = JSON.parse(localStorage.getItem('flameUserSettings') || '{}');
+            if (!settings.sound && !userSettings.sound) return;
+            
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Resume audio context if suspended (required by some browsers)
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+                
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Create a pleasant notification sound - two tones
+                oscillator.frequency.setValueAtTime(587.33, audioContext.currentTime); // D5
+                oscillator.frequency.setValueAtTime(880, audioContext.currentTime + 0.08); // A5
+                oscillator.type = 'sine';
+                
+                // Envelope for smooth sound
+                gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.1, audioContext.currentTime + 0.02);
+                gainNode.gain.linearRampToValueAtTime(0.08, audioContext.currentTime + 0.08);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.2);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.2);
+            } catch (e) {
+                console.log('Audio not supported', e);
+            }
+        }
+
+        function showNotification(message, type = "success", title = null) {
+            playNotificationSound();
+            
+            const notif = document.createElement('div');
+            notif.className = `notification ${type}`;
+            
+            const icons = {
+                success: '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',
+                error: '<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+                info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+            };
+            
+            const titles = {
+                success: title || 'Sukces',
+                error: title || 'Błąd',
+                info: title || 'Informacja'
+            };
+            
+            notif.innerHTML = `
+                <div class="notification-icon">${icons[type] || icons.info}</div>
+                <div class="notification-content">
+                    <div class="notification-title">${titles[type]}</div>
+                    <div class="notification-message">${esc(message)}</div>
+                </div>
+                <button class="notification-close" onclick="dismissNotification(this)">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            `;
+            
+            document.body.appendChild(notif);
+            
+            // Auto dismiss after 5 seconds
+            setTimeout(() => {
+                dismissNotification(notif);
+            }, 5000);
+        }
+
+        function dismissNotification(el) {
+            if (typeof el === 'string') el = document.querySelector(el);
+            if (!el) return;
+            el.classList.add('removing');
+            setTimeout(() => el.remove(), 300);
+        }
+
+        function getAvatarUrl(user) {
+            if (user && user.avatar) {
+                return `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=256`;
+            }
+            if (user) {
+                const defaultAvatar = parseInt(user.discriminator || '0') % 5;
+                return `https://cdn.discordapp.com/embed/avatars/${defaultAvatar}.png?size=256`;
+            }
+            return "https://cdn.discordapp.com/embed/avatars/0.png";
+        }
+
+        // API Function
+        async function api(path, options = {}) {
+            try {
+                const res = await fetch(path, {
+                    credentials: "include",
+                    headers: { "Content-Type": "application/json" },
+                    ...options
+                });
+                if (!res.ok) {
+                    const text = await res.text();
+                    throw new Error(`Błąd ${res.status}: ${text}`);
+                }
+                return await res.json();
+            } catch (error) {
+                console.error("API Error:", error);
+                showNotification("Błąd połączenia: " + error.message, "error");
+                return { data: {}, ok: false };
+            }
+        }
+
+        // Language Functions
+        function updateLanguage() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const translation = t(key);
+                if (el.tagName === 'INPUT' && el.type === 'placeholder') {
+                    el.placeholder = translation;
+                } else {
+                    el.textContent = translation;
+                }
+            });
+            document.getElementById('langFlag').src = currentLanguage === 'pl' ? 
+                'https://flagcdn.com/w40/pl.png' : 
+                'https://flagcdn.com/w40/gb.png';
+        }
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'pl' ? 'en' : 'pl';
+            localStorage.setItem('language', currentLanguage);
+            userSettings.language = currentLanguage;
+            saveUserSettings();
+            updateLanguage();
+            showNotification(currentLanguage === 'pl' ? 'Zapisano zmiany' : 'Changes saved', 'success');
+        }
+
+        // Login with Discord
+        function loginWithDiscord() {
+            window.location.href = "/auth/discord";
+        }
+
+        // Profile UI Functions
+        function updateNavbarProfile() {
+            const loginBtn = document.getElementById("userLoginBtn");
+            const userProfile = document.getElementById("navUserProfile");
+            const profileDropdown = document.getElementById("profileDropdown");
+            const loggedInBanner = document.getElementById("loggedInBanner");
+
+            if (!currentUser) {
+                loginBtn.style.display = "flex";
+                userProfile.style.display = "none";
+                profileDropdown.classList.remove("active");
+                loggedInBanner.classList.remove("active");
+                return;
+            }
+
+            const avatar = getAvatarUrl(currentUser);
+            const displayName = currentUser.username || "User";
+            const discriminator = currentUser.discriminator || "0000";
+
+            // Update navbar profile
+            document.getElementById("navUserAvatar").src = avatar;
+            document.getElementById("navUserName").textContent = displayName;
+            
+            const userRole = document.getElementById("navUserRole");
+            if (isAdmin) {
+                userRole.textContent = "Administrator";
+                userRole.classList.add("admin");
+            } else {
+                userRole.textContent = "Użytkownik";
+                userRole.classList.remove("admin");
+            }
+
+            // Update dropdown
+            document.getElementById("dropdownAvatar").src = avatar;
+            document.getElementById("dropdownName").textContent = displayName;
+            document.getElementById("dropdownDiscrim").textContent = `@${displayName}#${discriminator}`;
+
+            // Show/hide admin link
+            const adminLink = document.getElementById("dropdownAdminLink");
+            if (isAdmin) {
+                adminLink.classList.add("visible");
+            } else {
+                adminLink.classList.remove("visible");
+            }
+
+            // Update logged in banner
+            document.getElementById("loggedInAvatar").src = avatar;
+            document.getElementById("loggedInUsername").textContent = displayName;
+            
+            loginBtn.style.display = "none";
+            userProfile.style.display = "flex";
+            loggedInBanner.classList.add("active");
+        }
+
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById("profileDropdown");
+            dropdown.classList.toggle("active");
+        }
+
+        function closeProfileDropdown() {
+            const dropdown = document.getElementById("profileDropdown");
+            dropdown.classList.remove("active");
+        }
+
+        // Profile Modal Functions
+        function openProfileModal() {
+            closeProfileDropdown();
+            if (!currentUser) return showNotification("Musisz być zalogowany", "error");
+
+            const avatar = getAvatarUrl(currentUser);
+            const displayName = currentUser.username || "User";
+            const globalName = currentUser.global_name || displayName;
+            const discriminator = currentUser.discriminator || "0000";
+
+            document.getElementById("profileModalAvatar").src = avatar;
+            document.getElementById("profileModalUsername").textContent = displayName;
+            document.getElementById("profileModalDiscrim").textContent = `@${displayName}#${discriminator}`;
+            
+            // Stats
+            document.getElementById("statAccountId").textContent = currentUser.id ? currentUser.id.substring(0, 8) + "..." : "---";
+            const now = new Date();
+            const joinDate = new Date();
+            joinDate.setFullYear(now.getFullYear() - 1);
+            document.getElementById("statJoinDate").textContent = joinDate.toLocaleDateString('pl-PL', {
+                day: '2-digit', month: '2-digit', year: 'numeric'
+            });
+            const ageInDays = Math.floor((now - joinDate) / (1000 * 60 * 60 * 24));
+            let ageText = ageInDays > 365 ? `${Math.floor(ageInDays / 365)} lat` : `${ageInDays} dni`;
+            document.getElementById("statAccountAge").textContent = ageText;
+            
+            // Info
+            document.getElementById("infoGlobalName").textContent = globalName;
+            document.getElementById("infoDiscordTag").textContent = `${displayName}#${discriminator}`;
+            
+            // Admin badge and button
+            const adminBadge = document.getElementById("profileModalAdminBadge");
+            const adminBtn = document.getElementById("profileAdminPanelBtn");
+            if (isAdmin) {
+                adminBadge.style.display = "inline-flex";
+                adminBtn.style.display = "flex";
+            } else {
+                adminBadge.style.display = "none";
+                adminBtn.style.display = "none";
+            }
+            
+            document.getElementById("profileModal").classList.add("active");
+        }
+
+        function closeProfileModal() {
+            document.getElementById("profileModal").classList.remove("active");
+        }
+
+        // Settings Modal Functions
+        function openSettingsModal() {
+            closeProfileDropdown();
+            document.getElementById("settingsModal").classList.add("active");
+            document.getElementById("settingNotifications").checked = userSettings.notifications;
+            document.getElementById("settingSound").checked = userSettings.sound;
+            document.getElementById("settingPrivacy").checked = userSettings.privacy;
+            document.getElementById("settingAnimations").checked = userSettings.animations;
+        }
+
+        function closeSettingsModal() {
+            document.getElementById("settingsModal").classList.remove("active");
+        }
+
+        function saveUserSettings() {
+            userSettings.notifications = document.getElementById("settingNotifications")?.checked ?? userSettings.notifications;
+            userSettings.sound = document.getElementById("settingSound")?.checked ?? userSettings.sound;
+            userSettings.privacy = document.getElementById("settingPrivacy")?.checked ?? userSettings.privacy;
+            userSettings.animations = document.getElementById("settingAnimations")?.checked ?? userSettings.animations;
+            localStorage.setItem('flameUserSettings', JSON.stringify(userSettings));
+            
+            // Apply animations setting
+            if (!userSettings.animations) {
+                document.body.style.setProperty('--animations-enabled', '0');
+                document.querySelectorAll('*').forEach(el => {
+                    el.style.animation = 'none';
+                    el.style.transition = 'none';
+                });
+            } else {
+                document.body.style.removeProperty('--animations-enabled');
+            }
+            
+            showNotification(t('settings.save'));
+            closeSettingsModal();
+        }
+
+        // Admin Panel Functions
+        function closeAdminPanel() {
+            document.getElementById("adminPanel").classList.remove("active");
+            document.querySelector(".overlay").classList.remove("active");
+        }
+
+        function openAdminPanel() {
+            closeProfileDropdown();
+            
+            if (isAdmin) {
+                document.getElementById("adminLoginSection").style.display = "none";
+                document.getElementById("adminLoggedSection").style.display = "block";
+                document.getElementById("adminPanel").classList.add("active");
+                document.querySelector(".overlay").classList.add("active");
+            } else {
+                document.getElementById("adminLoginSection").style.display = "block";
+                document.getElementById("adminLoggedSection").style.display = "none";
+                document.getElementById("adminPanel").classList.add("active");
+                document.querySelector(".overlay").classList.add("active");
+            }
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll(".admin-menu-item").forEach(item => item.classList.remove("active"));
+            document.querySelectorAll(".admin-section").forEach(section => section.classList.remove("active"));
+            event.target.closest('.admin-menu-item').classList.add("active");
+            const sectionMap = {
+                'screenshots': 'adminScreenshots',
+                'announcements': 'adminAnnouncements',
+                'changelog': 'adminChangelog',
+                'faq': 'adminFaq'
+            };
+            const sectionId = sectionMap[tab];
+            if (sectionId) document.getElementById(sectionId).classList.add("active");
+        }
+
+        // Carousel Functions
+        function renderScreenshots() {
+            const track = document.getElementById("carouselTrack");
+            const dots = document.getElementById("carouselDots");
+            if (!track || !dots) return;
+            track.innerHTML = "";
+            dots.innerHTML = "";
+            if (!currentData.screenshots || currentData.screenshots.length === 0) {
+                track.innerHTML = `<div style="width:100%; text-align:center; color:var(--muted); padding:40px;">Brak screenshotów</div>`;
+                return;
+            }
+            currentData.screenshots.forEach((s, index) => {
+                const slide = document.createElement("div");
+                slide.className = "carousel-slide";
+                slide.innerHTML = `
+                    <img src="${esc(s.url)}" alt="${esc(s.title)}" loading="lazy">
+                    <div class="slide-title">${esc(s.title)}</div>
+                `;
+                track.appendChild(slide);
+                const dot = document.createElement("div");
+                dot.className = "dot" + (index === 0 ? " active" : "");
+                dot.onclick = () => { carouselIndex = index; updateCarousel(); };
+                dots.appendChild(dot);
+            });
+            carouselIndex = 0;
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            const track = document.getElementById("carouselTrack");
+            const slides = document.querySelectorAll(".carousel-slide");
+            const dots = document.querySelectorAll(".dot");
+            if (!track || slides.length === 0) return;
+            const total = slides.length;
+            carouselIndex = (carouselIndex % total + total) % total;
+            track.style.transform = `translateX(-${carouselIndex * 100}%)`;
+            dots.forEach((dot, i) => dot.classList.toggle("active", i === carouselIndex));
+        }
+
+        function moveCarousel(direction) {
+            const slides = document.querySelectorAll(".carousel-slide");
+            if (slides.length === 0) return;
+            carouselIndex += direction;
+            updateCarousel();
+        }
+
+        // FAQ Functions
+        function attachFaqHandlers() {
+            document.querySelectorAll(".faq-item").forEach(item => {
+                const q = item.querySelector(".faq-question");
+                if (!q) return;
+                q.onclick = () => {
+                    document.querySelectorAll(".faq-item").forEach(other => {
+                        if (other !== item) other.classList.remove("active");
+                    });
+                    item.classList.toggle("active");
+                };
+            });
+        }
+
+        function renderFaqDynamic() {
+            const container = document.getElementById("faqDynamic");
+            if (!container) return;
+            container.innerHTML = "";
+            if (!currentData.faq || currentData.faq.length === 0) {
+                attachFaqHandlers();
+                return;
+            }
+            currentData.faq.forEach(f => {
+                const item = document.createElement("div");
+                item.className = "faq-item";
+                item.innerHTML = `
+                    <button class="faq-question"><span>${esc(f.question)}</span></button>
+                    <div class="faq-answer"><p>${esc(f.answer)}</p></div>
+                `;
+                container.appendChild(item);
+            });
+            attachFaqHandlers();
+        }
+
+        // Data Loading Functions
+        async function loadData() {
+            const result = await api("/api/public/data");
+            if (result && result.data) currentData = result.data;
+            renderScreenshots();
+            renderFaqDynamic();
+        }
+
+        // Admin CRUD Functions
+        async function addScreenshot() {
+            if (!isAdmin) return showNotification("Brak uprawnień", "error");
+            const url = document.getElementById("screenshotUrl").value.trim();
+            const title = document.getElementById("screenshotTitle").value.trim();
+            if (!url || !title) return showNotification("Wypełnij wszystkie pola", "error");
+            const res = await api("/api/admin/screenshot", { method: "POST", body: JSON.stringify({ url, title }) });
+            if (res.ok) {
+                showNotification("Screenshot dodany!");
+                document.getElementById("screenshotUrl").value = "";
+                document.getElementById("screenshotTitle").value = "";
+                await loadData();
+            }
+        }
+
+        async function addAnnouncement() {
+            if (!isAdmin) return showNotification("Brak uprawnień", "error");
+            const title = document.getElementById("announcementTitle").value.trim();
+            const type = document.getElementById("announcementType").value;
+            const content = document.getElementById("announcementContent").value.trim();
+            const image = document.getElementById("announcementImage").value.trim();
+            if (!title || !content) return showNotification("Wypełnij wymagane pola", "error");
+            
+            const author = currentUser ? currentUser.username : "Admin";
+            const authorId = currentUser ? currentUser.id : null;
+            const authorAvatar = currentUser ? currentUser.avatar : null;
+            
+            const res = await api("/api/admin/announcement", { 
+                method: "POST", 
+                body: JSON.stringify({ author, authorId, authorAvatar, title, type, content, image }) 
+            });
+            if (res.ok) {
+                showNotification("Ogłoszenie dodane!");
+                document.getElementById("announcementTitle").value = "";
+                document.getElementById("announcementContent").value = "";
+                document.getElementById("announcementImage").value = "";
+                await loadData();
+            }
+        }
+
+        async function addChangelog() {
+            if (!isAdmin) return showNotification("Brak uprawnień", "error");
+            const version = document.getElementById("changelogVersion").value.trim();
+            const content = document.getElementById("changelogContent").value.trim();
+            if (!version || !content) return showNotification("Wypełnij wymagane pola", "error");
+            const changes = content.split("\n").map(x => x.trim()).filter(Boolean);
+            const res = await api("/api/admin/changelog", { method: "POST", body: JSON.stringify({ version, changes }) });
+            if (res.ok) {
+                showNotification("Changelog dodany!");
+                document.getElementById("changelogVersion").value = "";
+                document.getElementById("changelogContent").value = "";
+                await loadData();
+            }
+        }
+
+        async function addFaq() {
+            if (!isAdmin) return showNotification("Brak uprawnień", "error");
+            const question = document.getElementById("faqQuestion").value.trim();
+            const answer = document.getElementById("faqAnswer").value.trim();
+            if (!question || !answer) return showNotification("Wypełnij pytanie i odpowiedź", "error");
+            const res = await api("/api/admin/faq", { method: "POST", body: JSON.stringify({ question, answer }) });
+            if (res.ok) {
+                showNotification("FAQ dodane!");
+                document.getElementById("faqQuestion").value = "";
+                document.getElementById("faqAnswer").value = "";
+                await loadData();
+            }
+        }
+
+        // Auth Functions
+        async function logout() {
+            try {
+                await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+            } catch (e) { console.log("Logout error:", e); }
+            
+            currentUser = null;
+            isAdmin = false;
+            currentUserId = null;
+            
+            showNotification("Wylogowano!");
+            closeProfileDropdown();
+            closeAdminPanel();
+            updateNavbarProfile();
+            
+            setTimeout(() => window.location.reload(), 500);
+        }
+
+        async function checkAuth() {
+            try {
+                const res = await fetch("/api/auth/me", { 
+                    credentials: "include",
+                    headers: { 'Cache-Control': 'no-cache' }
+                });
+                const json = await res.json();
+                
+                console.log("Auth check:", json);
+
+                if (res.ok && json.loggedIn && json.user) {
+                    currentUser = json.user;
+                    currentUserId = currentUser.id;
+                    
+                    isAdmin = ADMIN_IDS.includes(currentUserId);
+                    if (json.isAdmin) isAdmin = true;
+                    
+                    console.log("User logged in:", currentUser.username, "isAdmin:", isAdmin);
+
+                    if (isAdmin) {
+                        document.getElementById("adminLoginSection").style.display = "none";
+                        document.getElementById("adminLoggedSection").style.display = "block";
+                        document.getElementById("adminName").textContent = currentUser.username;
+                        document.getElementById("adminUserName").textContent = currentUser.username;
+                        document.getElementById("adminUserAvatar").src = getAvatarUrl(currentUser);
+                        document.querySelectorAll(".admin-locked").forEach(el => el.classList.remove("admin-locked"));
+                    }
+                } else {
+                    currentUser = null;
+                    isAdmin = false;
+                    currentUserId = null;
+                    console.log("User not logged in");
+                }
+                updateNavbarProfile();
+            } catch (error) {
+                console.error("Błąd połączenia:", error);
+                currentUser = null;
+                isAdmin = false;
+                currentUserId = null;
+                updateNavbarProfile();
+            }
+        }
+
+        // Particles Animation
+        function initParticles() {
+            const canvas = document.getElementById("particles-canvas");
+            const ctx = canvas.getContext("2d");
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            resizeCanvas();
+            window.addEventListener("resize", resizeCanvas);
+
+            class Particle {
+                constructor(initial = false) {
+                    this.reset(initial);
+                }
+
+                reset(initial = false) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 0.5;
+                    this.vy = (Math.random() - 0.5) * 0.5;
+                    this.radius = Math.random() * 2 + 1;
+                    this.opacity = Math.random() * 0.5 + 0.2;
+                    if (!initial) {
+                        this.x = Math.random() < 0.5 ? 0 : canvas.width;
+                        this.y = Math.random() * canvas.height;
+                    }
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 59, 59, ${this.opacity})`;
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < 60; i++) particles.push(new Particle(true));
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => { p.update(); p.draw(); });
+                particles.forEach((p1, i) => {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p1.x - p2.x;
+                        const dy = p1.y - p2.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < 110) {
+                            ctx.beginPath();
+                            ctx.moveTo(p1.x, p1.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(255, 59, 59, ${0.08 * (1 - distance / 110)})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Initialize
+        document.addEventListener("DOMContentLoaded", () => {
+            attachFaqHandlers();
+            initParticles();
+            loadData();
+
+            document.getElementById("langToggle").addEventListener("click", toggleLanguage);
+
+            document.addEventListener("click", (e) => {
+                const dropdown = document.getElementById("profileDropdown");
+                const userProfile = document.getElementById("navUserProfile");
+                if (!dropdown.contains(e.target) && !userProfile.contains(e.target)) {
+                    dropdown.classList.remove("active");
+                }
+            });
+
+            // Check auth on page load and after auth redirect - multiple retries
+            checkAuth();
+            setTimeout(checkAuth, 100);
+            setTimeout(checkAuth, 500);
+            
+            if (window.location.pathname.includes('/auth/') || document.referrer.includes('/auth/')) {
+                console.log("Detected auth redirect, checking...");
+                setTimeout(checkAuth, 300);
+                setTimeout(checkAuth, 800);
+                setTimeout(checkAuth, 1500);
+            }
+
+            if (window.location.search.includes('admin=true')) {
+                setTimeout(() => { if (isAdmin) openAdminPanel(); }, 1000);
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeProfileModal();
+                closeSettingsModal();
+                closeAdminPanel();
+                closeProfileDropdown();
+            }
+        });
+
+        document.getElementById("profileModal")?.addEventListener("click", (e) => {
+            if (e.target === document.getElementById("profileModal")) closeProfileModal();
+        });
+
+        document.getElementById("settingsModal")?.addEventListener("click", (e) => {
+            if (e.target === document.getElementById("settingsModal")) closeSettingsModal();
+        });
+    </script>
+</body>
+
+</html>
